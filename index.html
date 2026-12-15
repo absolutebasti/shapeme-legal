@@ -1,43 +1,556 @@
 <!doctype html>
-<html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShapeMe · Rechtliches / Legal</title><link rel="stylesheet" href="./style.css"></head>
-<body class="show-de">
-<header class="top"><a class="brand" href="./">SHAPE<b>ME</b></a>
-<nav class="langtoggle"><button data-l="de">DE</button><button data-l="en">EN</button></nav></header>
+<!-- Launch switch: data-launch="soon" shows "Bald im App Store und bei Google Play" instead of store badges and the
+     phone download bar. Set data-launch="live" once both store listings are live; then also enable the Smart App
+     Banner meta below. -->
+<html lang="de" data-launch="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0B0E">
+<!-- Enable at launch (App Store listing live): iPhone Safari then shows its own "Laden/Öffnen" bar.
+<meta name="apple-itunes-app" content="app-id=6827700615">
+-->
+<script>
+// Before paint: which phone is this? Phones see only their own store button.
+(function(d,n){var ua=n.userAgent||'';d.dataset.dev=/Android/i.test(ua)?'android':(/iPhone|iPad|iPod/.test(ua)||(n.platform==='MacIntel'&&n.maxTouchPoints>1))?'ios':'other';})(document.documentElement,navigator);
+</script>
+<title>ShapeMe – Trainingsplaner für iPhone und Android</title>
+<meta name="description" content="Ein Krafttrainingsplan, der sich nach deiner Zeit und deinen Geräten richtet. Dazu 183 Übungen mit Video, dein Trainingsverlauf und Ernährung mit Foto-Schätzung.">
+<link rel="canonical" href="https://shapeme.torchtechnology.de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShapeMe">
+<meta property="og:url" content="https://shapeme.torchtechnology.de/">
+<meta property="og:title" content="ShapeMe – Dein Training. Dein Tempo.">
+<meta property="og:description" content="Ein Krafttrainingsplan, der sich nach deiner Zeit und deinen Geräten richtet. Für iPhone und Android.">
+<meta property="og:image" content="https://shapeme.torchtechnology.de/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShapeMe auf dem iPhone: Dein Training. Dein Tempo.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Barlow-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/hero-v1.webp" as="image" media="(max-aspect-ratio:1/1)">
+<link rel="preload" href="assets/video/hero-wide-v1.webp" as="image" media="(min-aspect-ratio:1/1)">
+<style>
+/* Mobile first: the rules below are the phone (from 320 px). Larger layouts only add on top, through min-width.
+   Breakpoints: 360 small phones end, 600 tablet, 900 desktop (also phones held sideways, for hero and stage), 1100 wide. */
+@font-face{font-family:Barlow;font-weight:900;font-style:italic;font-display:swap;src:url(assets/fonts/Barlow-BlackItalic.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(assets/fonts/Barlow-Bold.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(assets/fonts/Barlow-Medium.woff2) format("woff2")}
+/* Palette: app tokens (flutter_app/lib/theme/theme.dart: background, backgroundElevated, card, textSecondary, accent)
+   and the store campaign (marketing/remotion/src/StoreCampaign.tsx: PAPER, INK, body grey). One accent: champagne. */
+:root{--ink:#0A0B0E;--raised:#121419;--line:#262A31;--soft:#9AA0AE;--paper:#F3F1EB;--text:#101216;--grey:#50535A;--rule:rgba(16,18,22,.13);--accent:#D8C6A0;--page:1200px;--gutter:max(20px,env(safe-area-inset-left));--bar:56px}
+*{box-sizing:border-box}
+html{background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:500 17px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit}
+h1,h2,.num{font-family:Barlow,"Arial Narrow",-apple-system,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,12vw,136px);font-size:clamp(36px,min(12vw,9.5svh),136px);line-height:.94}
+h2{font-size:clamp(32px,10vw,72px);line-height:.96}
+h3{font-size:18px;line-height:1.25;font-weight:700;margin:0 0 6px}
+p{margin:0}
+/* German hyphenation only in the long fine print; headlines, leads and cards break between words. */
+html[lang=de] .terms{-webkit-hyphens:auto;hyphens:auto}
+.wrap{max-width:calc(var(--page) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+.kicker{font:700 12px/1.4 Barlow,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:#61636A;text-wrap:balance}
+.lead{font-size:17px;line-height:1.42;margin-top:14px}
+.dark{background:var(--ink);color:#fff}
+.dark .kicker{color:var(--soft)}
+
+/* Clips: the poster stays visible until the video really plays (no flash, no play button in Low Power Mode). */
+.fill{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover}
+video.fill{opacity:0;transition:opacity .5s ease}
+video.fill.on{opacity:1}
+
+/* Launch switch: badges and the download bar only once the store listings are live. */
+[data-launch=soon] .live,[data-launch=live] .soon{display:none!important}
+
+/* Top bar: see-through over the hero, solid ink once the page scrolls or the menu is open (no blur, no glass).
+   Phone: logo and menu; "App laden" also appears in the scroll stage. */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top);color:#fff;transition:background .25s ease,box-shadow .25s ease}
+.nav.solid,.nav.open{background:var(--ink);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:12px;max-width:calc(var(--page) + 2*var(--gutter));height:var(--bar);margin:0 auto;padding:0 var(--gutter)}
+.logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.logo span{font:700 14px/1 Barlow,-apple-system,sans-serif;letter-spacing:.16em}
+.links{display:none;gap:4px;margin:0;padding:0;list-style:none}
+.links a{display:block;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;line-height:20px;color:rgba(255,255,255,.86);text-decoration:none;transition:background .2s ease,color .2s ease}
+.links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lang{position:relative;display:none}
+.lang-btn{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:none;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.lang-btn svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.6;fill:none;transition:transform .2s ease}
+.lang-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.lang-list{position:absolute;right:0;top:calc(100% + 8px);min-width:160px;margin:0;padding:6px;list-style:none;background:var(--raised);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.lang-list[hidden]{display:none}
+.lang-list button,.menu-lang button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--soft);font-size:15px;text-align:left;cursor:pointer}
+.lang-list button:hover{background:rgba(255,255,255,.06);color:#fff}
+.lang-list button[aria-current=true],.menu-lang button[aria-current=true]{color:#fff;font-weight:700}
+.lang-list svg,.menu-lang svg{width:14px;height:14px;stroke:var(--accent);stroke-width:2;fill:none;visibility:hidden}
+[aria-current=true] svg{visibility:visible}
+/* 44 px touch target; the negative margin puts the icon itself on the page edge. */
+.burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-13px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.burger svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+.cta,.menu-get{align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.cta{display:none;position:relative;height:36px;padding:0 16px}
+.cta:after{content:"";position:absolute;inset:-4px 0}
+.nav.staged .cta{display:inline-flex}
+.nav.staged .logo span{display:none}
+.menu{display:none;max-height:calc(100vh - var(--bar));max-height:calc(100svh - var(--bar));overflow-y:auto;margin:0;padding:0 var(--gutter) 16px;list-style:none}
+.nav.open .menu{display:block}
+.menu>li>a:not(.menu-get){display:block;padding:13px 0;border-top:1px solid var(--line);color:#fff;font-size:17px;line-height:24px;text-decoration:none}
+.menu>li:first-child>a{border-top:0}
+.menu-lang{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.menu-lang span{flex:1;color:var(--soft);font-size:15px}
+.menu-lang button{width:auto;min-height:44px;font-size:16px}
+.menu-get{display:flex;height:48px;margin-top:8px;font-size:16px}
+
+/* Hero on a phone: the clip fills the top and fades into the page, the copy sits on the calm lower part. */
+.hero{--fade:200px;position:relative;overflow:hidden;height:100vh;height:100svh;min-height:540px;display:flex;align-items:flex-end;background:var(--ink);color:#fff;padding:calc(var(--bar) + 24px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
+.media{position:absolute;top:0;left:0;right:0;bottom:var(--fade);overflow:hidden}
+.media picture{position:absolute;inset:0}
+.media .fill{object-position:50% 40%}
+.hero:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(10,11,14,.5) 0,rgba(10,11,14,0) 130px),linear-gradient(0deg,var(--ink) var(--fade),rgba(10,11,14,.72) calc(var(--fade) + 110px),rgba(10,11,14,0) calc(var(--fade) + 230px))}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:22px;width:100%;max-width:calc(var(--page) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+.hero .kicker{margin-bottom:12px;font-size:12px;letter-spacing:.06em;color:var(--accent)}
+.hero .lead{max-width:27em;margin-top:14px;color:rgba(255,255,255,.9)}
+.soon{text-wrap:balance;margin-top:22px;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:.01em;color:#fff}
+
+/* Download block (data-launch="live"). Official badges, artwork unchanged, at least 40 px high with clear space.
+   Phones see only their own store, a little larger; computers see both. */
+.get{display:flex;align-items:center;gap:16px}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.badge{display:block;flex:none;border-radius:10px}
+.badge img{width:auto;height:48px}
+[data-dev=ios] .badges a[href*="play.google.com"],[data-dev=android] .badges a[href*="apps.apple.com"]{display:none}
+[data-dev=ios] .badges .badge img,[data-dev=android] .badges .badge img{height:56px}
+@media (max-width:899px){.hero .get,.hero .badges{justify-content:center}}
+
+/* Three facts on paper. */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:960px;margin:0 auto;padding:44px 12px 40px;text-align:center}
+.num{font-size:clamp(44px,15vw,96px);line-height:.9;letter-spacing:-.01em}
+.stats p{max-width:12em;margin:10px auto 0;font-size:14px;line-height:1.3;color:var(--grey)}
+
+/* Scroll stage on paper: the phone stays, screen and copy change per chapter.
+   On a phone the frame runs off the bottom on purpose: the top of each app screen holds what matters. */
+.stage{position:relative;height:440vh;height:440svh;border-top:1px solid var(--rule)}
+.pin{position:sticky;top:0;overflow:hidden;height:100vh;height:100lvh;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--bar) + 18px + env(safe-area-inset-top))}
+.copy{position:relative;z-index:2;flex:none;width:100%;padding:0 var(--gutter) 18px;pointer-events:none}
+.chs{display:grid}
+.ch{grid-area:1/1;min-width:0;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.ch.on{opacity:1;transform:none;pointer-events:auto}
+.ch h2{font-size:clamp(30px,9.6vw,64px)}
+.ch .kicker{margin-bottom:8px}
+.ch .lead{font-size:16px;line-height:1.4;margin-top:10px;color:var(--grey)}
+.bars{display:flex;gap:6px;margin-bottom:18px}
+.bars i{width:22px;height:3px;border-radius:2px;background:rgba(16,18,22,.16);transition:background .3s ease}
+.bars i.on{background:var(--text)}
+.visual{display:contents}
+.phone{position:relative;z-index:1;flex:none;width:min(64vw,300px);background:#0E0F12;border-radius:15%/7%;box-shadow:0 0 0 1px #4A4946,0 30px 60px rgba(40,30,15,.22),0 8px 16px rgba(40,30,15,.12);container-type:inline-size}
+.glass{position:relative;margin:2.6cqw;aspect-ratio:1320/2868;border-radius:12.4cqw;overflow:hidden;background:var(--ink)}
+/* Dynamic Island, at the spot where the screen recording shows it. */
+.glass:after{content:"";position:absolute;z-index:3;top:1.42%;left:50%;transform:translateX(-50%);width:21.8%;height:3.9%;border-radius:999px;background:#000}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.shot.on{opacity:1}
+.mark{position:absolute;left:0;width:1px;height:1px}
+.mark-4{top:262vh;top:262svh}
+
+/* Exercise wall on graphite. */
+.wall{padding:72px 0}
+.head{text-align:center}
+.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:32px}
+.clip{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--raised)}
+.clip span{position:absolute;z-index:2;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:5px 9px;border-radius:10px;background:rgba(10,11,14,.74);color:#fff;font-size:12px;font-weight:500;line-height:1.25}
+
+/* Side features on paper: flat dark cards, the app's card look. On a phone, full-width rows. */
+.more{padding:72px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:32px;text-align:left}
+.tile{display:grid;grid-template-columns:28px 1fr;column-gap:16px;background:var(--raised);color:#fff;border-radius:20px;padding:20px}
+.tile svg{grid-row:1/3;width:28px;height:28px;color:var(--accent)}
+.tile svg *{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile p{font-size:15px;line-height:1.45;color:var(--soft)}
+
+/* Closing on graphite. */
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px var(--gutter) 88px;text-align:center}
+.end .icon{width:84px;height:84px;border-radius:19px;margin:0 auto 28px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.end .lead{color:rgba(255,255,255,.9)}
+.end .terms{max-width:34em;margin:14px auto 28px;font-size:13px;line-height:1.45;color:var(--soft)}
+.end .soon{margin-top:0}
+.end .get,.end .badges{justify-content:center}
+
+/* Phone download bar (live only): app icon + the phone's own store badge, while no page badge is on screen. */
+.getbar{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:22px;background:var(--raised);color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.3);transform:translateY(calc(100% + 24px));transition:transform .35s ease}
+.getbar.show{transform:none}
+.getbar .app{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.getbar p{flex:1;min-width:0;font-size:13px;line-height:1.3;white-space:nowrap;color:var(--soft)}
+.getbar strong{display:block;font-size:15px;color:#fff}
+.getbar .badge img{height:40px}
+[data-dev=android] .getbar a[href*="apps.apple.com"],html:not([data-dev=android]) .getbar a[href*="play.google.com"]{display:none}
+
+footer{padding:40px var(--gutter) calc(48px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--ink);text-align:center;font-size:14px;color:var(--soft)}
+[data-launch=live] footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin-bottom:14px}
+footer a{color:var(--soft);text-decoration:none}
+footer nav a{display:block;padding:11px 8px}
+footer a:hover{color:#fff}
+footer p+p{margin-top:4px}
+.fine{max-width:46em;margin:12px auto 0;font-size:12px;line-height:1.5}
+.by a{color:#fff}
+
+@media (min-width:360px){
+  .logo span,.nav.staged .logo span{display:inline}
+  .hero .kicker{font-size:12px;letter-spacing:.12em}
+  .lead{font-size:18px}
+  .ch .lead{font-size:17px}
+}
+
+@media (min-width:600px){
+  :root{--gutter:max(32px,env(safe-area-inset-left))}
+  .hero{--fade:260px}
+  .kicker,.hero .kicker{font-size:13px;letter-spacing:.16em}
+  .stats{gap:24px;padding:64px 20px 60px}
+  .stats p{font-size:16px;margin-top:12px}
+  .wall,.more{padding:96px 0}
+  .clips{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+  .clip{border-radius:20px}
+  .clip span{left:10px;bottom:10px;font-size:13px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+  .tile{border-radius:24px;padding:24px}
+}
+
+/* Hero and stage side by side: desktop and phones held sideways. */
+@media (min-width:900px),(min-width:600px) and (orientation:landscape){
+  .hero{min-height:360px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .media{bottom:0}
+  .media .fill{object-position:50% 45%}
+  .hero:before{background:linear-gradient(180deg,rgba(10,11,14,.45) 0%,rgba(10,11,14,0) 18%),linear-gradient(90deg,rgba(10,11,14,.72) 0%,rgba(10,11,14,.35) 42%,rgba(10,11,14,0) 68%),linear-gradient(180deg,rgba(10,11,14,0) 58%,rgba(10,11,14,.55) 86%,var(--ink) 100%)}
+  .hero-in{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:48px}
+  .hero .get{flex:none}
+  .hero h1{font-size:clamp(44px,7.4vw,132px);font-size:clamp(44px,min(7.4vw,15svh),132px)}
+
+  .pin{flex-direction:row;justify-content:center;gap:clamp(64px,10vw,160px);padding:var(--bar) 32px 0}
+  .copy{flex:0 1 480px;padding:0;pointer-events:auto}
+  .ch h2{font-size:clamp(34px,4.6vw,68px);font-size:clamp(34px,min(4.6vw,9svh),68px)}
+  .ch .kicker{margin-bottom:14px}
+  .ch .lead{font-size:clamp(17px,1.5vw,20px);margin-top:20px}
+  .bars{margin-bottom:28px}
+  .visual{display:block;flex:none}
+  .phone{width:calc((100vh - var(--bar) - 72px) * .4735);width:calc((100svh - var(--bar) - 72px) * .4735);max-width:380px}
+}
+
+/* Phones held sideways: little height, so the copy gets smaller. */
+@media (min-width:600px) and (orientation:landscape) and (max-height:500px){
+  .hero .kicker{margin-bottom:6px;font-size:12px;letter-spacing:.08em}
+  .hero .lead{font-size:15px;margin-top:8px}
+  .soon{margin-top:12px}
+  .ch .kicker{margin-bottom:6px;font-size:12px}
+  .ch .lead{margin-top:8px;font-size:15px}
+}
+
+@media (min-width:900px){
+  :root{--bar:64px}
+  .bar{gap:32px}
+  h3{font-size:19px;margin-bottom:8px}
+  .kicker{margin-bottom:16px}
+  .lead{font-size:clamp(18px,1.6vw,21px);margin-top:18px}
+  .links{display:flex}
+  .lang{display:block}
+  .cta{display:inline-flex}
+  .burger,.menu,.nav.open .menu{display:none}
+  .hero{padding-bottom:64px}
+  .soon{margin-top:28px;font-size:16px}
+  .wall,.more{padding:120px 0}
+  .clips{gap:16px;margin-top:56px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;text-align:center}
+  .tile{display:block;padding:32px 24px}
+  .tile svg{display:block;width:30px;height:30px;margin:0 auto 20px}
+  .getbar{display:none}
+  .end{min-height:86vh;min-height:86svh;padding:120px 20px}
+  .end .icon{width:96px;height:96px;border-radius:22px;margin-bottom:32px}
+  .end .terms{margin-bottom:36px}
+  footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  [data-launch=live] footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+}
+
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .hero .get{padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:22px;background:rgba(10,11,14,.78)}
+  .hero .badges{flex-direction:column;align-items:stretch}
+}
+
+@media (prefers-reduced-motion:reduce){
+  video.fill,.ch,.shot,.getbar,.nav,.lang-btn svg{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="logo" href="./" aria-label="ShapeMe"><img src="assets/img/app-icon.png" alt="" width="28" height="28"><span>SHAPEME</span></a>
+    <ul class="links"><li><a href="#training">Training</a></li><li><a href="#ernaehrung" data-en="Nutrition">Ernährung</a></li><li><a href="support/">Support</a></li></ul>
+    <div class="tools">
+      <div class="lang">
+        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list" aria-label="Sprache: Deutsch" data-en-label="Language: English"><span data-cur>DE</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button>
+        <ul class="lang-list" id="lang-list" hidden>
+          <li><button type="button" data-lang="de" lang="de">Deutsch<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></li>
+          <li><button type="button" data-lang="en" lang="en">English<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></li>
+        </ul>
+      </div>
+      <a class="cta" href="#laden" data-en="Get the app">App laden</a>
+      <button class="burger" id="burger" type="button" aria-label="Menü" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14"/></svg></button>
+    </div>
+  </div>
+  <ul class="menu" id="menu">
+    <li><a href="#training">Training</a></li>
+    <li><a href="#ernaehrung" data-en="Nutrition">Ernährung</a></li>
+    <li><a href="support/">Support</a></li>
+    <li class="menu-lang"><span data-en="Language">Sprache</span><button type="button" data-lang="de" lang="de">Deutsch<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button><button type="button" data-lang="en" lang="en">English<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></li>
+    <li><a class="menu-get" href="#laden" data-en="Get the app">App laden</a></li>
+  </ul>
+</header>
+
 <main>
-<section class="lang lang-de">
-<h1>Rechtliches</h1>
-<p class="updated">Rechtliche Dokumente für die ShapeMe-App. Stand: 20. September 2026.</p>
-<h2>Dokumente</h2>
-<ul>
-<li><a href="./support/">Support &amp; Hilfe</a></li>
-<li><a href="./privacy/">Datenschutzerklärung</a></li>
-<li><a href="./terms/">Nutzungsbedingungen (AGB)</a></li>
-<li><a href="./impressum/">Impressum</a></li>
-<li><a href="./delete-account/">Konto und Daten löschen / Delete account and data</a></li>
-</ul>
-<p class="muted">Anbieter: TORCHTECHNOLOGY LTD · Nikosia, Zypern · hello@torchtechnology.de</p>
+<section class="hero">
+  <div class="media">
+    <picture><source media="(min-aspect-ratio:1/1)" srcset="assets/video/hero-wide-v1.webp"><img class="fill" src="assets/video/hero-v1.webp" alt="" width="720" height="1280" fetchpriority="high"></picture>
+    <video class="fill" data-src="assets/video/hero-v1.mp4" data-wide="assets/video/hero-wide-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+  </div>
+  <div class="hero-in">
+    <div>
+      <p class="kicker" data-en="Gym workout planner for iPhone and Android">Trainingsplaner für iPhone und Android</p>
+      <h1 data-en="Your training.<br>Your pace.">Dein Training.<br>Dein Tempo.</h1>
+      <p class="lead" data-en="A strength plan that fits your schedule and the kit you have.">Ein Krafttrainingsplan, der sich nach deiner Zeit und deinen Geräten richtet.</p>
+      <p class="soon" data-en="Coming soon to the App&nbsp;Store and Google&nbsp;Play">Bald im App&nbsp;Store und bei Google&nbsp;Play</p>
+    </div>
+    <div class="get live">
+      <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6827700615"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="144" height="48"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="162" height="48"></a></div>
+      <!-- Desktop QR code to the App Store link: segno was not installed when this page was built. Generate
+           assets/img/qr-app-store.svg (segno, https://apps.apple.com/app/id6827700615) and add it here as in SlopeTrack. -->
+    </div>
+  </div>
 </section>
-<section class="lang lang-en">
-<h1>Legal</h1>
-<p class="updated">Legal documents for the ShapeMe app. Last updated: 20 September 2026.</p>
-<h2>Documents</h2>
-<ul>
-<li><a href="./support/">Support &amp; Help</a></li>
-<li><a href="./privacy/">Privacy Policy</a></li>
-<li><a href="./terms/">Terms of Use</a></li>
-<li><a href="./impressum/">Legal Notice (Impressum)</a></li>
-<li><a href="./delete-account/">Konto und Daten löschen / Delete account and data</a></li>
-</ul>
-<p class="muted">Provider: TORCHTECHNOLOGY LTD · Nicosia, Cyprus · hello@torchtechnology.de</p>
+
+<div class="stats">
+  <div><div class="num">183</div><p data-en="exercises, each with its own video">Übungen mit eigenem Video</p></div>
+  <div><div class="num">14</div><p data-en="muscle groups with a strength score">Muskelgruppen mit Kraftwert</p></div>
+  <div><div class="num">15</div><p data-en="languages">Sprachen</p></div>
+</div>
+
+<section class="stage" id="stage">
+  <span class="mark" id="training" style="top:0"></span><span class="mark mark-4" id="ernaehrung"></span>
+  <div class="pin">
+    <div class="copy">
+      <div class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="chs">
+      <div class="ch on">
+        <p class="kicker">Plan</p>
+        <h2 data-en="Built around your week.">Passt in deine Woche.</h2>
+        <p class="lead" data-en="Pick your goal, your days and how long you have. ShapeMe plans the rest.">Wähle Ziel, Trainingstage und Dauer. ShapeMe plant den Rest.</p>
+      </div>
+      <div class="ch">
+        <p class="kicker" data-en="Exercise">Übung</p>
+        <h2 data-en="Make every rep count.">Jede Wiederholung im Blick.</h2>
+        <p class="lead" data-en="Watch the move, then log your sets, reps and weight.">Erst das Video, dann Sätze, Wiederholungen und Gewicht eintragen.</p>
+      </div>
+      <div class="ch">
+        <p class="kicker" data-en="Progress">Fortschritt</p>
+        <h2 data-en="See your strength grow.">Stärke, die du siehst.</h2>
+        <p class="lead" data-en="Every muscle group gets a strength score that grows as you train.">Jede Muskelgruppe bekommt einen Kraftwert, der mit deinem Training wächst.</p>
+      </div>
+      <div class="ch">
+        <p class="kicker" data-en="Nutrition">Ernährung</p>
+        <h2 data-en="Fuel your next session.">Dein Essen. Deine Energie.</h2>
+        <p class="lead" data-en="Snap a meal for a calorie and macro estimate, then check it before you save.">Mahlzeit fotografieren, Kalorien und Makros schätzen lassen und vor dem Speichern prüfen.</p>
+      </div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="phone">
+        <div class="glass">
+          <img class="shot on" data-shot="train" src="assets/img/app/de/train.webp" alt="Heutiges Training: Ganzkörper, 4 Übungen, 45 Minuten" data-en-alt="Today's workout: full body, 4 exercises, 45 minutes" width="640" height="1391" loading="lazy">
+          <div class="shot"><img class="fill" data-poster="exercise" src="assets/video/exercise-de-v1.webp" alt="Bankdrücken mit Übungsvideo, darunter Sätze mit Wiederholungen und Gewicht" data-en-alt="Barbell bench press with its exercise video, sets with reps and weight below" width="640" height="1390" loading="lazy"><video class="fill" data-clip="exercise" data-src="assets/video/exercise-de-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
+          <img class="shot" data-shot="body" src="assets/img/app/de/body.webp" alt="Körper: Gesamtkraft 63 von 100, Kraftwert je Muskel" data-en-alt="Body: overall strength 63 out of 100, a score for each muscle" width="640" height="1391" loading="lazy">
+          <img class="shot" data-shot="fuel" src="assets/img/app/de/fuel.webp" alt="Ernährung: Kalorien übrig, Protein, Kohlenhydrate und Fett, Mahlzeit fotografieren" data-en-alt="Nutrition: calories left, protein, carbs and fat, take a meal photo" width="640" height="1391" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall dark">
+  <div class="wrap">
+    <div class="head"><h2 data-en="Watch it,<br>then lift it.">Ein Video für<br>jede Übung.</h2></div>
+    <div class="clips">
+      <div class="clip"><img class="fill" src="assets/video/wall-barbell-back-squat-female-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-barbell-back-squat-female-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Barbell Back Squat">Kniebeuge (Langhantel)</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-dumbbell-shoulder-press-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-dumbbell-shoulder-press-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Dumbbell Shoulder Press">Schulterdrücken (Kurzhantel)</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-kettlebell-swing-female-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-kettlebell-swing-female-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span>Kettlebell Swing</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-lat-pulldown-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-lat-pulldown-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Lat Pulldown">Latzug</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-deadlift-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-deadlift-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Deadlift">Kreuzheben</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-band-pull-apart-female-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-band-pull-apart-female-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Band Pull-Apart">Band auseinanderziehen</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-jump-squat-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-jump-squat-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Jump Squat">Sprungkniebeuge</span></div>
+      <div class="clip"><img class="fill" src="assets/video/wall-leg-press-female-v1.webp" alt="" width="480" height="480" loading="lazy"><video class="fill" data-src="assets/video/wall-leg-press-female-v1.mp4" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><span data-en="Leg Press">Beinpresse</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker" data-en="Also in the app">Auch dabei</p>
+      <h2 data-en="More than<br>a plan.">Mehr als<br>ein Plan.</h2>
+    </div>
+    <div class="grid">
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="7" width="3.5" height="10" rx="1.2"/><rect x="16" y="7" width="3.5" height="10" rx="1.2"/><path d="M8 12h8M2.5 10v4M21.5 10v4"/></svg><h3 data-en="Your equipment">Dein Equipment</h3><p data-en="Full gym, home gym or just bodyweight. Your plan works with what's there.">Studio, Home-Gym oder nur Körpergewicht. Dein Plan nimmt, was da ist.</p></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3 data-en="Your history">Dein Verlauf</h3><p data-en="Every session on a calendar, with volume, sets and your streak.">Jedes Training im Kalender, mit Volumen, Sätzen und deiner Serie.</p></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></svg><h3 data-en="Share to your story">Als Story teilen</h3><p data-en="Turn any finished session into an image for your story.">Mach aus jedem Training ein Bild für deine Story.</p></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5a4.5 4.5 0 0 1-.7-8.95 6 6 0 0 1 11.4 1.2 3.9 3.9 0 0 1-.7 7.75z"/></svg><h3 data-en="Account optional">Konto optional</h3><p data-en="Your plan and history stay on your phone. Add an account to take them to your next one.">Plan und Verlauf bleiben auf deinem Handy. Mit Konto ziehen sie mit aufs nächste Gerät.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end dark" id="laden">
+  <img class="icon" src="assets/img/app-icon.png" alt="" width="256" height="256" loading="lazy">
+  <h2 data-en="Ready for your<br>first session?">Bereit fürs<br>erste Training?</h2>
+  <p class="lead" data-en="Try the yearly plan free for 7 days.">Teste das Jahresabo 7 Tage kostenlos.</p>
+  <p class="terms" data-en="After onboarding, ShapeMe needs a Pro subscription, monthly or yearly. Eligible new users can try the yearly plan free for 7 days, after which it continues as a paid subscription; the monthly plan has no trial. Cancel any time in your App Store or Google Play subscription settings, on the App Store at least 24 hours before the trial ends.">Nach dem Onboarding brauchst du für ShapeMe ein Pro-Abo, monatlich oder jährlich. Als berechtigter Neukunde testest du das Jahresabo 7 Tage kostenlos, danach läuft es als kostenpflichtiges Abo weiter; das Monatsabo hat keine Testphase. Kündigen kannst du jederzeit in den Abo-Einstellungen von App Store oder Google Play, im App Store spätestens 24 Stunden vor Ende der Testphase.</p>
+  <p class="soon" data-en="Coming soon to the App&nbsp;Store and Google&nbsp;Play">Bald im App&nbsp;Store und bei Google&nbsp;Play</p>
+  <div class="get live">
+    <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6827700615"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="144" height="48" loading="lazy"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="162" height="48" loading="lazy"></a></div>
+  </div>
 </section>
 </main>
-<footer><a href="./delete-account/">Konto löschen / Delete account</a><a href="./support/">Support</a><a href="./privacy/">Datenschutz / Privacy</a><a href="./terms/">Nutzungsbedingungen / Terms</a><a href="./impressum/">Impressum</a><p class="muted">© 2026 TORCHTECHNOLOGY LTD · ShapeMe</p></footer>
+
+<div class="getbar live" id="getbar" aria-hidden="true">
+  <img class="app" src="assets/img/app-icon.png" alt="" width="256" height="256" loading="lazy">
+  <p><strong>ShapeMe</strong><span data-en="Workout planner">Trainingsplaner</span></p>
+  <a class="badge" href="https://apps.apple.com/app/id6827700615" tabindex="-1"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+  <a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit" tabindex="-1"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="135" height="40" loading="lazy"></a>
+</div>
+
+<footer>
+  <nav aria-label="Rechtliches" data-en-label="Legal"><a href="support/">Support</a><a href="privacy/" data-en="Privacy">Datenschutz</a><a href="terms/" data-en="Terms">Nutzungsbedingungen</a><a href="impressum/" data-en="Legal notice">Impressum</a><a href="delete-account/" data-en="Delete account">Konto löschen</a></nav>
+  <p class="by" data-en="A product by <a href='https://torchtechnology.de'>Torch Technology</a>">Ein Produkt von <a href="https://torchtechnology.de">Torch Technology</a></p>
+  <p data-en="© 2026 TORCHTECHNOLOGY LTD · Nicosia, Cyprus · <a href='mailto:hello@torchtechnology.de'>hello@torchtechnology.de</a>">© 2026 TORCHTECHNOLOGY LTD · Nikosia, Zypern · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
+  <p class="fine" data-en="App screens show an example profile.">App-Screens mit Beispielprofil.</p>
+  <p class="fine" data-en="Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.">Apple, das Apple-Logo und iPhone sind Marken der Apple Inc., eingetragen in den USA und weiteren Ländern. App Store ist eine Dienstleistungsmarke der Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC.</p>
+</footer>
+
 <script>
-(function(){var b=document.body;function set(l){b.classList.remove('show-de','show-en');b.classList.add('show-'+l);document.documentElement.lang=l;document.querySelectorAll('.langtoggle button').forEach(function(x){x.classList.toggle('active',x.dataset.l===l)});try{localStorage.setItem('sm-lang',l)}catch(e){}}
-var s=null;try{s=localStorage.getItem('sm-lang')}catch(e){}
-var init=(s==='de'||s==='en'?s:null)||(((navigator.language||'de').toLowerCase().indexOf('de')===0)?'de':'en');set(init);
-document.querySelectorAll('.langtoggle button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l)})});})();
+var root=document.documentElement,live=root.dataset.launch==='live';
+var quiet=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+var wide=matchMedia('(min-aspect-ratio:1/1)').matches;
+
+// Language: ?lang=de|en forces it, else the last choice (shared with the legal pages), else the browser language.
+function setLang(l){
+  root.lang=l;
+  var en=l==='en';
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    if(el.dataset.de===undefined)el.dataset.de=el.innerHTML;
+    el.innerHTML=en?el.dataset.en:el.dataset.de;
+  });
+  document.querySelectorAll('[data-en-alt]').forEach(function(el){
+    if(el.dataset.deAlt===undefined)el.dataset.deAlt=el.alt;
+    el.alt=en?el.dataset.enAlt:el.dataset.deAlt;
+  });
+  document.querySelectorAll('[data-en-label]').forEach(function(el){
+    if(el.dataset.deLabel===undefined)el.dataset.deLabel=el.getAttribute('aria-label');
+    el.setAttribute('aria-label',en?el.dataset.enLabel:el.dataset.deLabel);
+  });
+  document.querySelectorAll('img[data-shot]').forEach(function(el){el.src='assets/img/app/'+l+'/'+el.dataset.shot+'.webp';});
+  document.querySelectorAll('img[data-poster]').forEach(function(el){el.src='assets/video/'+el.dataset.poster+'-'+l+'-v1.webp';});
+  document.querySelectorAll('video[data-clip]').forEach(function(v){
+    var src='assets/video/'+v.dataset.clip+'-'+l+'-v1.mp4';
+    if(v.dataset.src===src)return;
+    v.dataset.src=src;
+    if(v.getAttribute('src')){v.classList.remove('on');v.src=src;if(want.has(v))play(v);}
+  });
+  document.querySelectorAll('img[data-badge]').forEach(function(el){el.src='assets/img/badges/app-store-'+l+'.svg';});
+  document.querySelectorAll('img[data-play-badge]').forEach(function(el){el.src='assets/img/badges/google-play-'+l+'.png';});
+  document.querySelectorAll('[data-cur]').forEach(function(el){el.textContent=l.toUpperCase();});
+  document.querySelectorAll('button[data-lang]').forEach(function(b){b.setAttribute('aria-current',b.dataset.lang===l?'true':'false');});
+  document.title=en?'ShapeMe – Gym workout planner for iPhone and Android':'ShapeMe – Trainingsplaner für iPhone und Android';
+}
+
+// Clips: no sound, loaded shortly before they come into view, only the visible ones play.
+// Reduced motion or Save-Data: posters only.
+var want=new Set();
+function load(v){if(quiet||v.getAttribute('src'))return;v.preload='auto';v.src=wide&&v.dataset.wide||v.dataset.src;}
+function play(v){if(quiet)return;load(v);var p=v.play();if(p)p.catch(function(){});}
+function on(v){want.add(v);play(v);}
+function off(v){want.delete(v);v.pause();}
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('playing',function(){v.classList.add('on');});});
+// Low Power Mode blocks autoplay until the first touch; in-app browsers pause when the page returns.
+function kick(){want.forEach(play);}
+addEventListener('touchend',kick,{once:true,passive:true});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+
+var q=/[?&]lang=(de|en)\b/.exec(location.search),saved=null;
+try{saved=localStorage.getItem('sm-lang');}catch(e){}
+var lang=q?q[1]:(saved==='de'||saved==='en'?saved:(/^de\b/i.test(navigator.language||'de')?'de':'en'));
+setLang(lang);
+
+// Top bar: solid once the page scrolls or the menu is open.
+var nav=document.getElementById('nav'),burger=document.getElementById('burger'),langBtn=document.getElementById('lang-btn'),langList=document.getElementById('lang-list');
+function navSolid(){nav.classList.toggle('solid',scrollY>24||nav.classList.contains('open'));}
+function menu(open){nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);navSolid();}
+function langMenu(open){langList.hidden=!open;langBtn.setAttribute('aria-expanded',open);}
+burger.addEventListener('click',function(){menu(!nav.classList.contains('open'));});
+document.getElementById('menu').addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
+langBtn.addEventListener('click',function(e){e.stopPropagation();langMenu(langList.hidden);});
+document.addEventListener('click',function(e){if(!e.target.closest('.lang'))langMenu(false);});
+addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);langMenu(false);}});
+document.querySelectorAll('button[data-lang]').forEach(function(b){b.addEventListener('click',function(){
+  lang=b.dataset.lang;try{localStorage.setItem('sm-lang',lang);}catch(e){}
+  setLang(lang);langMenu(false);
+});});
+addEventListener('scroll',navSolid,{passive:true});
+navSolid();
+
+// Scroll stage: the scroll position picks the chapter.
+var stage=document.getElementById('stage'),cur=0,stageOn=false,ticking=false;
+var chs=stage.querySelectorAll('.ch'),shots=stage.querySelectorAll('.shot'),bars=stage.querySelectorAll('.bars i');
+var stageClip=stage.querySelector('video'),clipAt=1;
+function syncClips(){
+  if(stageOn&&cur===clipAt)on(stageClip);else off(stageClip);
+  if(stageOn&&cur===clipAt-1)load(stageClip);
+}
+function chapter(){
+  ticking=false;
+  var r=stage.getBoundingClientRect(),run=r.height-innerHeight;
+  var i=Math.floor(Math.max(0,Math.min(.999,-r.top/run))*chs.length);
+  if(i===cur)return;
+  cur=i;
+  [chs,shots,bars].forEach(function(list){list.forEach(function(el,n){el.classList.toggle('on',n===i);});});
+  syncClips();
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(chapter);}},{passive:true});
+chapter();
+
+var bar=document.getElementById('getbar'),seen=new Set();
+if('IntersectionObserver' in window){
+  var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);near.unobserve(e.target);}});},{rootMargin:'80% 0px'});
+  var vis=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target);else off(e.target);});},{threshold:.2});
+  document.querySelectorAll('video').forEach(function(v){if(v!==stageClip){near.observe(v);vis.observe(v);}});
+  new IntersectionObserver(function(es){stageOn=es[0].isIntersecting;syncClips();}).observe(stage);
+  // In the scroll stage the phone bar would cover the app screen, so the top bar takes over the download there.
+  var staged=false;
+  function getPoints(){
+    bar.classList.toggle('show',live&&seen.size===0&&!staged);
+    nav.classList.toggle('staged',staged);
+  }
+  new IntersectionObserver(function(es){staged=es[0].isIntersecting;getPoints();},{rootMargin:'-50% 0px -50% 0px'}).observe(stage);
+  // Phone bar: shown while no page badge is on screen, so never at the same time as the hero or closing badge.
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});
+    getPoints();
+  });
+  document.querySelectorAll('main .get').forEach(function(b){io.observe(b);});
+}
 </script>
-</body></html>
+</body>
+</html>
