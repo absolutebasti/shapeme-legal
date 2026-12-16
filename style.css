@@ -1,21 +1,88 @@
-:root{--ink:#0B0D10;--raised:#15181d;--volt:#D8C6A0;--text:#E7E9EC;--muted:#9aa0a6;--line:#262b31}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header.top{position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 20px;display:flex;align-items:center;gap:16px;z-index:10}
-.brand{font-weight:800;letter-spacing:1px;color:#fff;text-decoration:none;font-size:18px}.brand b{color:var(--volt)}
-.langtoggle{margin-left:auto;display:flex;gap:6px}
-.langtoggle button{font:inherit;font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-.langtoggle button.active{background:var(--volt);color:var(--ink);border-color:var(--volt)}
-main{max-width:760px;margin:0 auto;padding:30px 20px 70px}
-h1{font-size:27px;line-height:1.25;color:#fff;margin:0 0 6px}
-h2{font-size:20px;color:#fff;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-h3{font-size:16px;color:#fff;margin:22px 0 8px}
-a{color:var(--volt);text-decoration:underline;text-underline-offset:2px}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--raised);color:#fff}
-ul{padding-left:20px}.updated,.muted{color:var(--muted);font-size:14px}
-footer{max-width:760px;margin:0 auto;padding:22px 20px 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer a{margin-right:18px;display:inline-block;margin-bottom:6px}
-.lang{display:none}body.show-de .lang-de{display:block}body.show-en .lang-en{display:block}
-.disclaimer{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--volt);border-radius:8px;padding:12px 16px;margin:0 0 22px;font-size:14px;color:var(--muted)}
-@media print{body{background:#fff;color:#000}h1,h2,h3,th{color:#000}header.top,.langtoggle,footer{display:none}a{color:#000}.lang{display:block!important}}
+/* Legal, support and account pages. Same tokens and font as the landing page (index.html), which takes them from
+   flutter_app/lib/theme/theme.dart: ink background, champagne accent, Barlow self-hosted. Dark like the app.
+   Mobile first: the rules below are the phone (from 320 px); larger screens only add through min-width. */
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(assets/fonts/Barlow-Medium.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(assets/fonts/Barlow-Bold.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:900;font-style:italic;font-display:swap;src:url(assets/fonts/Barlow-BlackItalic.woff2) format("woff2")}
+:root{--ink:#0A0B0E;--raised:#121419;--line:#262A31;--soft:#9AA0AE;--text:#E7E9EC;--accent:#D8C6A0;--gutter:max(20px,env(safe-area-inset-left))}
+*{box-sizing:border-box}
+html{background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:500 16px/1.65 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+html[lang=de] main{-webkit-hyphens:auto;hyphens:auto}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+b,strong{font-weight:700;color:#fff}
+button{font:inherit}
+
+/* Top bar: logo and language on the first row, the four pages below on a phone; one row from 600 px. */
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;max-width:calc(760px + 2*var(--gutter));margin:0 auto;padding:max(8px,env(safe-area-inset-top)) var(--gutter) 0}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.logo span{font:700 14px/1 Barlow,-apple-system,sans-serif;letter-spacing:.16em}
+.pages{order:3;flex:1 0 100%;display:flex;justify-content:space-between;margin:0 -8px}
+.pages a{display:block;padding:12px 8px;color:var(--soft);font-size:15px;line-height:20px;text-decoration:none}
+.pages a:hover,.pages a[aria-current=page]{color:#fff}
+.pages a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+
+/* Language: the button shows the current language, the menu offers both (founder 2026-10-25: never a toggle). */
+.lang{position:relative;margin-left:auto}
+.lang-btn{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:none;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.lang-btn:after{content:"";position:absolute;inset:-4px 0}
+.lang-btn svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.6;fill:none;transition:transform .2s ease}
+.lang-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.lang-list{position:absolute;z-index:10;right:0;top:calc(100% + 8px);min-width:160px;margin:0;padding:6px;list-style:none;background:var(--raised);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.lang-list[hidden]{display:none}
+.lang-list button,.foot-lang button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--soft);font-size:15px;text-align:left;cursor:pointer}
+.lang-list button:hover,.foot-lang button:hover{background:rgba(255,255,255,.06);color:#fff}
+.lang-list button[aria-current=true],.foot-lang button[aria-current=true]{color:#fff;font-weight:700}
+.lang-list svg,.foot-lang svg{width:14px;height:14px;stroke:var(--accent);stroke-width:2;fill:none;visibility:hidden}
+[aria-current=true] svg{visibility:visible}
+
+/* Text. */
+main{max-width:calc(760px + 2*var(--gutter));margin:0 auto;padding:32px var(--gutter) 64px}
+h1{font:italic 900 clamp(30px,8.6vw,48px)/1 Barlow,"Arial Narrow",-apple-system,sans-serif;text-transform:uppercase;letter-spacing:-.005em;color:#fff;margin:0 0 14px;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto}
+h2{font-size:20px;line-height:1.3;font-weight:700;color:#fff;margin:36px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;line-height:1.35;font-weight:700;color:#fff;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{padding-left:20px;margin:0 0 14px}
+li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--raised);color:#fff}
+.updated,.muted{color:var(--soft);font-size:14px}
+.disclaimer{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:0 0 24px;font-size:14px;color:var(--soft)}
+.facts{margin:0}
+.facts dt{font-size:13px;letter-spacing:.02em;color:var(--soft);margin:22px 0 2px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:0}
+.facts dd+dd{margin-top:10px}
+.lang-de,.lang-en{display:none}
+body.show-de .lang-de,body.show-en .lang-en{display:block}
+
+/* Footer: the same on every page of the site. */
+footer{border-top:1px solid var(--line);padding:32px var(--gutter) calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--soft)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin:0 0 8px}
+footer nav a{display:block;padding:11px 8px;color:var(--soft);text-decoration:none}
+footer a{color:var(--soft)}
+footer a:hover{color:#fff}
+footer p{margin:4px 0 0}
+.foot-lang{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:0 0 12px}
+.foot-lang span{margin-right:4px}
+.foot-lang button{width:auto;font-size:14px}
+
+@media (min-width:600px){
+  :root{--gutter:max(32px,env(safe-area-inset-left))}
+  .bar{flex-wrap:nowrap;padding-bottom:0}
+  .pages{order:0;flex:none;justify-content:flex-start;gap:20px;margin:0 0 0 auto}
+  .lang{margin-left:0}
+  main{padding-top:48px}
+  h2{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.lang-btn svg{transition:none}}
+@media print{
+  body{background:#fff;color:#000}
+  h1,h2,h3,th,b,strong{color:#000}
+  .top,footer{display:none}
+  a{color:#000}
+  .lang-de,.lang-en{display:block!important}
+}

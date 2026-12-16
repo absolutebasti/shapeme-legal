@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Launch switch: data-launch="soon" shows "Bald im App Store und bei Google Play" instead of store badges and the
      phone download bar. Set data-launch="live" once both store listings are live; then also enable the Smart App
-     Banner meta below. -->
+     Banner meta below. The App Store QR code (desktop panel and corner dock) is built and shows with "live". -->
 <html lang="de" data-launch="soon">
 <head>
 <meta charset="utf-8">
@@ -129,7 +129,11 @@ video.fill.on{opacity:1}
 .badge img{width:auto;height:48px}
 [data-dev=ios] .badges a[href*="play.google.com"],[data-dev=android] .badges a[href*="apps.apple.com"]{display:none}
 [data-dev=ios] .badges .badge img,[data-dev=android] .badges .badge img{height:56px}
-@media (max-width:899px){.hero .get,.hero .badges{justify-content:center}}
+.get-l{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.note{display:none;font-size:14px;line-height:20px;color:rgba(255,255,255,.84);text-align:left}
+.note strong{display:block;font-weight:700;color:#fff}
+.qr{display:none;flex:none;width:112px;height:112px;padding:6px;background:#fff;border-radius:12px}
+@media (max-width:899px){.hero .get,.hero .badges{justify-content:center}.hero .get-l{align-items:center}}
 
 /* Three facts on paper. */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:960px;margin:0 auto;padding:44px 12px 40px;text-align:center}
@@ -182,6 +186,7 @@ video.fill.on{opacity:1}
 .end .terms{max-width:34em;margin:14px auto 28px;font-size:13px;line-height:1.45;color:var(--soft)}
 .end .soon{margin-top:0}
 .end .get,.end .badges{justify-content:center}
+.end .get-l{align-items:center}
 
 /* Phone download bar (live only): app icon + the phone's own store badge, while no page badge is on screen. */
 .getbar{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:22px;background:var(--raised);color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.3);transform:translateY(calc(100% + 24px));transition:transform .35s ease}
@@ -192,6 +197,11 @@ video.fill.on{opacity:1}
 .getbar .badge img{height:40px}
 [data-dev=android] .getbar a[href*="apps.apple.com"],html:not([data-dev=android]) .getbar a[href*="play.google.com"]{display:none}
 
+/* Desktop: a laptop can't install the app, so the App Store QR code stays in reach while no badge is on screen. */
+.dock{position:fixed;z-index:20;right:24px;bottom:24px;display:none;align-items:center;gap:14px;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:20px;background:var(--raised);font-size:14px;line-height:1.35;color:var(--soft);box-shadow:0 16px 40px rgba(0,0,0,.35);transform:translateY(calc(100% + 32px));transition:transform .3s ease}
+.dock.show{transform:none}
+.dock img{width:88px;height:88px;padding:5px;background:#fff;border-radius:10px}
+.dock strong{display:block;color:#fff}
 footer{padding:40px var(--gutter) calc(48px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--ink);text-align:center;font-size:14px;color:var(--soft)}
 [data-launch=live] footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin-bottom:14px}
@@ -199,6 +209,13 @@ footer a{color:var(--soft);text-decoration:none}
 footer nav a{display:block;padding:11px 8px}
 footer a:hover{color:#fff}
 footer p+p{margin-top:4px}
+.foot-lang{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:0 0 12px}
+.foot-lang span{margin-right:4px}
+.foot-lang button{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--soft);font-size:14px;cursor:pointer}
+.foot-lang button:hover{background:rgba(255,255,255,.06);color:#fff}
+.foot-lang button[aria-current=true]{color:#fff;font-weight:700}
+.foot-lang svg{width:14px;height:14px;stroke:var(--accent);stroke-width:2;fill:none;visibility:hidden}
+.foot-lang [aria-current=true] svg{visibility:visible}
 .fine{max-width:46em;margin:12px auto 0;font-size:12px;line-height:1.5}
 .by a{color:#fff}
 
@@ -280,10 +297,14 @@ footer p+p{margin-top:4px}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){
   .hero .get{padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:22px;background:rgba(10,11,14,.78)}
   .hero .badges{flex-direction:column;align-items:stretch}
+  .get{align-items:stretch;gap:20px}
+  .get-l,.end .get-l{justify-content:space-between;align-items:flex-start}
+  .note,.qr{display:block}
+  [data-launch=live] .dock{display:flex}
 }
 
 @media (prefers-reduced-motion:reduce){
-  video.fill,.ch,.shot,.getbar,.nav,.lang-btn svg{transition:none}
+  video.fill,.ch,.shot,.getbar,.dock,.nav,.lang-btn svg{transition:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -328,9 +349,11 @@ footer p+p{margin-top:4px}
       <p class="soon" data-en="Coming soon to the App&nbsp;Store and Google&nbsp;Play">Bald im App&nbsp;Store und bei Google&nbsp;Play</p>
     </div>
     <div class="get live">
-      <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6827700615"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="144" height="48"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="162" height="48"></a></div>
-      <!-- Desktop QR code to the App Store link: segno was not installed when this page was built. Generate
-           assets/img/qr-app-store.svg (segno, https://apps.apple.com/app/id6827700615) and add it here as in SlopeTrack. -->
+      <div class="get-l">
+        <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6827700615"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="144" height="48"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="162" height="48"></a></div>
+        <p class="note"><strong data-en="Scan with your iPhone">Mit dem iPhone scannen</strong><span data-en="to get ShapeMe">und ShapeMe direkt laden</span></p>
+      </div>
+      <img class="qr" src="assets/img/qr-app-store.svg" alt="" width="112" height="112">
     </div>
   </div>
 </section>
@@ -420,7 +443,11 @@ footer p+p{margin-top:4px}
   <p class="terms" data-en="After onboarding, ShapeMe needs a Pro subscription, monthly or yearly. Eligible new users can try the yearly plan free for 7 days, after which it continues as a paid subscription; the monthly plan has no trial. Cancel any time in your App Store or Google Play subscription settings, on the App Store at least 24 hours before the trial ends.">Nach dem Onboarding brauchst du für ShapeMe ein Pro-Abo, monatlich oder jährlich. Als berechtigter Neukunde testest du das Jahresabo 7 Tage kostenlos, danach läuft es als kostenpflichtiges Abo weiter; das Monatsabo hat keine Testphase. Kündigen kannst du jederzeit in den Abo-Einstellungen von App Store oder Google Play, im App Store spätestens 24 Stunden vor Ende der Testphase.</p>
   <p class="soon" data-en="Coming soon to the App&nbsp;Store and Google&nbsp;Play">Bald im App&nbsp;Store und bei Google&nbsp;Play</p>
   <div class="get live">
-    <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6827700615"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="144" height="48" loading="lazy"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="162" height="48" loading="lazy"></a></div>
+    <div class="get-l">
+        <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6827700615"><img data-badge src="assets/img/badges/app-store-de.svg" alt="Laden im App Store" data-en-alt="Download on the App Store" width="144" height="48" loading="lazy"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="162" height="48" loading="lazy"></a></div>
+        <p class="note"><strong data-en="Scan with your iPhone">Mit dem iPhone scannen</strong><span data-en="to get ShapeMe">und ShapeMe direkt laden</span></p>
+      </div>
+      <img class="qr" src="assets/img/qr-app-store.svg" alt="" width="112" height="112" loading="lazy">
   </div>
 </section>
 </main>
@@ -432,8 +459,13 @@ footer p+p{margin-top:4px}
   <a class="badge" href="https://play.google.com/store/apps/details?id=de.torchtechnology.shapemefit" tabindex="-1"><img data-play-badge src="assets/img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-en-alt="Get it on Google Play" width="135" height="40" loading="lazy"></a>
 </div>
 
+<div class="dock live" id="dock" aria-hidden="true">
+  <img src="assets/img/qr-app-store.svg" alt="" width="88" height="88" loading="lazy">
+  <span><strong data-en="Scan with your iPhone">Mit dem iPhone scannen</strong><span data-en="to get ShapeMe">und ShapeMe laden</span></span>
+</div>
 <footer>
-  <nav aria-label="Rechtliches" data-en-label="Legal"><a href="support/">Support</a><a href="privacy/" data-en="Privacy">Datenschutz</a><a href="terms/" data-en="Terms">Nutzungsbedingungen</a><a href="impressum/" data-en="Legal notice">Impressum</a><a href="delete-account/" data-en="Delete account">Konto löschen</a></nav>
+  <nav aria-label="Rechtliches" data-en-label="Legal"><a href="impressum/" data-en="Legal notice">Impressum</a><a href="privacy/" data-en="Privacy">Datenschutz</a><a href="terms/" data-en="Terms">Nutzungsbedingungen</a><a href="support/">Support</a><a href="delete-account/" data-en="Delete account">Konto löschen</a></nav>
+  <div class="foot-lang"><span data-en="Language">Sprache</span><button type="button" data-lang="de" lang="de">Deutsch<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button><button type="button" data-lang="en" lang="en">English<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></div>
   <p class="by" data-en="A product by <a href='https://torchtechnology.de'>Torch Technology</a>">Ein Produkt von <a href="https://torchtechnology.de">Torch Technology</a></p>
   <p data-en="© 2026 TORCHTECHNOLOGY LTD · Nicosia, Cyprus · <a href='mailto:hello@torchtechnology.de'>hello@torchtechnology.de</a>">© 2026 TORCHTECHNOLOGY LTD · Nikosia, Zypern · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
   <p class="fine" data-en="App screens show an example profile.">App-Screens mit Beispielprofil.</p>
@@ -531,7 +563,7 @@ function chapter(){
 addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(chapter);}},{passive:true});
 chapter();
 
-var bar=document.getElementById('getbar'),seen=new Set();
+var bar=document.getElementById('getbar'),dock=document.getElementById('dock'),seen=new Set();
 if('IntersectionObserver' in window){
   var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);near.unobserve(e.target);}});},{rootMargin:'80% 0px'});
   var vis=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target);else off(e.target);});},{threshold:.2});
@@ -541,6 +573,7 @@ if('IntersectionObserver' in window){
   var staged=false;
   function getPoints(){
     bar.classList.toggle('show',live&&seen.size===0&&!staged);
+    dock.classList.toggle('show',live&&seen.size===0);
     nav.classList.toggle('staged',staged);
   }
   new IntersectionObserver(function(es){staged=es[0].isIntersecting;getPoints();},{rootMargin:'-50% 0px -50% 0px'}).observe(stage);

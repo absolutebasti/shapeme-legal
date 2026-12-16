@@ -1,10 +1,43 @@
 <!doctype html>
-<html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShapeMe · Support</title><link rel="stylesheet" href="../style.css"></head>
+<html lang="de" data-title-en="Support · ShapeMe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0B0E">
+<title>Support · ShapeMe</title>
+<meta name="description" content="Hilfe zu ShapeMe: Trainingsplan, Ernährung, Konto, Cloud-Backup, Abo und Kontakt.">
+<link rel="canonical" href="https://shapeme.torchtechnology.de/support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShapeMe">
+<meta property="og:url" content="https://shapeme.torchtechnology.de/support/">
+<meta property="og:title" content="Support · ShapeMe">
+<meta property="og:description" content="Hilfe zu ShapeMe: Trainingsplan, Ernährung, Konto, Cloud-Backup, Abo und Kontakt.">
+<meta property="og:image" content="https://shapeme.torchtechnology.de/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Barlow-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
 <body class="show-de">
-<header class="top"><a class="brand" href="../">SHAPE<b>ME</b></a>
-<nav class="langtoggle"><button data-l="de">DE</button><button data-l="en">EN</button></nav></header>
+<header class="top">
+<div class="bar">
+  <a class="logo" href="../" aria-label="ShapeMe"><img src="../assets/img/app-icon.png" alt="" width="28" height="28"><span>SHAPEME</span></a>
+  <nav class="pages" aria-label="Seiten" data-en-label="Pages"><a href="../support/" aria-current="page">Support</a><a href="../privacy/" data-en="Privacy">Datenschutz</a><a href="../terms/" data-en="Terms">Nutzung</a><a href="../impressum/" data-en="Legal notice">Impressum</a></nav>
+  <div class="lang">
+    <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list" aria-label="Sprache: Deutsch" data-en-label="Language: English"><span data-cur>DE</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button>
+    <ul class="lang-list" id="lang-list" hidden>
+      <li><button type="button" data-lang="de" lang="de">Deutsch<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></li>
+      <li><button type="button" data-lang="en" lang="en">English<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></li>
+    </ul>
+  </div>
+</div>
+</header>
 <main>
 
 <section class="lang lang-de">
@@ -338,11 +371,11 @@ Egkomi, 2408 Nicosia · Cyprus — full details in the <a href="../impressum/">L
 </section>
 
 </main>
-<footer><a href="../delete-account/">Konto löschen / Delete account</a><a href="../privacy/">Datenschutz / Privacy</a><a href="../terms/">Nutzungsbedingungen / Terms</a><a href="../impressum/">Impressum</a><p class="muted">© 2026 TORCHTECHNOLOGY LTD · ShapeMe</p></footer>
-<script>
-(function(){var b=document.body;function set(l){b.classList.remove('show-de','show-en');b.classList.add('show-'+l);document.documentElement.lang=l;document.querySelectorAll('.langtoggle button').forEach(function(x){x.classList.toggle('active',x.dataset.l===l)});try{localStorage.setItem('sm-lang',l)}catch(e){}}
-var s=null;try{s=localStorage.getItem('sm-lang')}catch(e){}
-var init=(s==='de'||s==='en'?s:null)||(((navigator.language||'de').toLowerCase().indexOf('de')===0)?'de':'en');set(init);
-document.querySelectorAll('.langtoggle button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l)})});})();
-</script>
-</body></html>
+<footer>
+  <nav aria-label="Rechtliches" data-en-label="Legal"><a href="../impressum/" data-en="Legal notice">Impressum</a><a href="../privacy/" data-en="Privacy">Datenschutz</a><a href="../terms/" data-en="Terms">Nutzungsbedingungen</a><a href="../support/">Support</a><a href="../delete-account/" data-en="Delete account">Konto löschen</a></nav>
+  <div class="foot-lang"><span data-en="Language">Sprache</span><button type="button" data-lang="de" lang="de">Deutsch<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button><button type="button" data-lang="en" lang="en">English<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></button></div>
+  <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
+</footer>
+<script src="../assets/js/pages.js"></script>
+</body>
+</html>
